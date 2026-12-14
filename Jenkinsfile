@@ -26,6 +26,11 @@ pipeline {
                 echo 'Jenkins pipeline completed!'
             }
         }
+	stage('The End'){
+	    steps {
+		echo 'The End'
+	    }
+	}
     }
 }
 
