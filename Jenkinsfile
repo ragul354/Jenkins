@@ -10,7 +10,15 @@ pipeline {
                 sh 'java -version'
             }
         }
-
+        stage('Checking Java and Maven') {
+		    steps {
+		        sh '''
+		            echo "JAVA_HOME=$JAVA_HOME"
+		            java -version
+		            mvn -version
+		        '''
+		    }
+		}
         stage('mvn version checking') {
             steps {
                 sh 'mvn -version'
