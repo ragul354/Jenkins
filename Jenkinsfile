@@ -2,7 +2,7 @@
 pipeline {
     agent any
     tools {
-       jdk 'JDK8'
+       jdk 'JDK21'
     }
     stages {
         stage('checking the java version') {
