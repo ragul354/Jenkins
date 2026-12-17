@@ -31,6 +31,11 @@ pipeline {
 		echo 'The End'
 	    }
 	}
+	stage('finel'){
+	    steps {
+	        echo 'buzz...'
+	    }
+	}
     }
 }
 
