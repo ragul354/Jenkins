@@ -1,23 +1,25 @@
 
 pipeline {
     agent any
-
+    tools {
+       jdk 'JDK8'
+    }
     stages {
-        stage('Hello') {
+        stage('checking the java version') {
             steps {
-                echo 'Hello World!'
+                sh 'java -version'
             }
         }
 
-        stage('Build') {
+        stage('mvn version checking') {
             steps {
-                echo 'Building the project...'
+                sh 'mvn -version'
             }
         }
 
-        stage('Test') {
+        stage('run the python code') {
             steps {
-                echo 'Testing the project...'
+                sh 'python test.py'
             }
         }
 
