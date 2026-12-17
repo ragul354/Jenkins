@@ -1,33 +1,37 @@
-
+```groovy
 pipeline {
     agent any
+
     tools {
-       jdk 'JDK21'
+        jdk 'JDK21'
     }
+
     stages {
-        stage('checking the java version') {
+        stage('Checking Java Version') {
             steps {
                 sh 'java -version'
             }
         }
+
         stage('Checking Java and Maven') {
-		    steps {
-		        sh '''
-		            echo "JAVA_HOME=$JAVA_HOME"
-		            java -version
-		            mvn -version
-		        '''
-		    }
-		}
-        stage('mvn version checking') {
+            steps {
+                sh '''
+                    echo "JAVA_HOME=$JAVA_HOME"
+                    java -version
+                    mvn -version
+                '''
+            }
+        }
+
+        stage('Maven Version Checking') {
             steps {
                 sh 'mvn -version'
             }
         }
 
-        stage('run the python code') {
+        stage('Run Python Code') {
             steps {
-                sh 'python test.py'
+                sh 'python3 test.py'
             }
         }
 
@@ -36,16 +40,18 @@ pipeline {
                 echo 'Jenkins pipeline completed!'
             }
         }
-	stage('The End'){
-	    steps {
-		echo 'The End'
-	    }
-	}
-	stage('finel'){
-	    steps {
-	        echo 'buzz...'
-	    }
-	}
+
+        stage('The End') {
+            steps {
+                echo 'The End'
+            }
+        }
+
+        stage('Final') {
+            steps {
+                echo 'Buzz...'
+            }
+        }
     }
 }
-
+```
